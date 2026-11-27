@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es-CL" data-pagina="pasajeros">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#C6204F">
+  <link rel="icon" href="/colectyred-preview/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/colectyred-preview/fonts/opensans-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/colectyred-preview/fonts/opensans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js')</script>
+  <meta property="og:site_name" content="ColectyRed"><meta property="og:type" content="website"><meta property="og:locale" content="es_CL">
+  <title>ColectyRed · La evolución del transporte colectivo</title>
+  <meta name="description" content="Mira tu colectivo en tiempo real, revisa asientos disponibles, planifica tu trayecto y paga con QR. Descarga gratis la app de ColectyRed.">
+  <meta property="og:title" content="ColectyRed · La evolución del transporte colectivo">
+  <meta property="og:description" content="Planifica tu trayecto, consulta rutas, disponibilidad de asientos y paga digitalmente desde la app.">
+  <script type="module" crossorigin src="/colectyred-preview/assets/main-Dv9_qzlH.js"></script>
+  <link rel="stylesheet" crossorigin href="/colectyred-preview/assets/main-DBHFIGMK.css">
+</head>
+<body>
+  <canvas id="mundo" aria-hidden="true"></canvas>
+  <div class="progreso" aria-hidden="true"></div>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header class="cab" data-cab>
+    <a class="cab__logo" href="/colectyred-preview/" aria-label="ColectyRed, inicio">
+      <img class="logo-claro" src="/colectyred-preview/img/logo-color.svg" alt="ColectyRed" width="174" height="24">
+      <img class="logo-oscuro" src="/colectyred-preview/img/logo-oscuro.svg" alt="" width="174" height="24" aria-hidden="true">
+    </a>
+    <nav class="cab__nav" aria-label="Principal">
+      <a href="/colectyred-preview/" aria-current="page">Pasajeros</a>
+      <a href="/colectyred-preview/conductores/" >Conductores y líneas</a>
+    </nav>
+    <button class="btn btn--sm" type="button" data-abrir-contacto>Conversemos</button>
+  </header>
+
+  <main id="contenido">
+    <!-- 1. Portada -->
+    <section class="portada" data-stage data-portada data-shot="hero" data-theme="claro">
+      <div class="portada__fija">
+        <div class="portada__ventana" data-ventana></div>
+        <div class="portada__txt">
+          <p class="num" data-r>App Pasajeros</p>
+          <h1 class="t1" data-split><b>La evolución</b> <i>del transporte colectivo</i></h1>
+          <p class="bajada" data-r>Descubre la forma más inteligente de moverte por la ciudad: planifica tu trayecto, consulta rutas, disponibilidad de asientos y paga digitalmente desde la app.</p>
+          <div data-r>
+            <p class="mini">Descarga gratis la App de Pasajeros</p>
+            <div class="stores">
+    <a class="store" href="https://apps.apple.com/co/app/colectyred-pasajero/id6755499645" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.7 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.8ZM14.4 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.2Z"/></svg><span><small>Descarga en</small>App Store</span></a>
+    <a class="store" href="https://play.google.com/store/apps/details?id=cl.colectyred.pasajeros" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 3.3c-.3.3-.4.7-.4 1.2v15c0 .5.2.9.4 1.2l8.3-8.7-8.3-8.7Zm9.3 9.7 2.3 2.4-9.6 5.4 7.3-7.8Zm0-2L6.6 3.2l9.6 5.4-2.3 2.4Zm3.5-1.7 2.8 1.6c.8.5.8 1.7 0 2.2l-2.8 1.6-2.5-2.7 2.5-2.7Z"/></svg><span><small>Descarga en</small>Google Play</span></a>
+  </div>
+          </div>
+        </div>
+        <p class="portada__frase" aria-hidden="true"><b>¿Viene tu colectivo?</b><i>Míralo en ColectyRed</i></p>
+        <p class="portada__aviso" aria-hidden="true"><span></span>Desliza para recorrer la línea</p>
+      </div>
+    </section>
+
+    <!-- 2. Cinta de preguntas -->
+    <div class="cinta" aria-hidden="true">
+      <div class="cinta__mov"><div class="cinta__pista">
+        <span>¿Viene tu colectivo?</span><span>¿Cuánto falta?</span><span>¿Pasan llenos?</span><span>¿Por dónde pasa?</span><span>¿Cuánto sale?</span><span>¿Sin efectivo?</span><span>¿Hasta qué hora pasa?</span>
+        <span>¿Viene tu colectivo?</span><span>¿Cuánto falta?</span><span>¿Pasan llenos?</span><span>¿Por dónde pasa?</span><span>¿Cuánto sale?</span><span>¿Sin efectivo?</span><span>¿Hasta qué hora pasa?</span>
+      </div></div>
+    </div>
+
+    <section class="apoyo" aria-label="Con el apoyo de">
+    <p class="apoyo__t">Con el apoyo de</p>
+    <ul class="apoyo__l">
+      <li><img src="/colectyred-preview/img/apoyo/corfo.webp" alt="Corfo" width="109" height="32" loading="lazy"></li>
+      <li><img src="/colectyred-preview/img/apoyo/fazt.webp" alt="Fazt" width="44" height="44" loading="lazy"></li>
+      <li><img src="/colectyred-preview/img/apoyo/viabiliza.webp" alt="Viabiliza" width="143" height="32" loading="lazy"></li>
+      <li><img src="/colectyred-preview/img/apoyo/sesantiago.webp" alt="Santiago Smart City" width="52" height="52" loading="lazy"></li>
+    </ul>
+    <a class="apoyo__c" href="https://sesantiago.cl/wp-content/uploads/2025/11/100-SOLUCIONES-VOL-2-2.1.pdf#page=133" target="_blank" rel="noopener">
+      <span>Somos parte de <strong>100 Soluciones para la Ciudad</strong></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </section>
+
+    <!-- 3. Recorrido: tres funciones -->
+    <section class="historia" data-stage aria-labelledby="historia-t">
+      <div class="historia__tel" aria-hidden="true">
+        <div class="tel" data-phone="p-llega">
+          <img src="/colectyred-preview/img/p-llega.webp" alt="" width="540" height="1200" loading="lazy" decoding="async">
+        </div>
+        <span class="deco deco--puntos" data-px="0.12"></span>
+        <span class="chip chip--a" data-chip="0 1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2"/></svg>1 min</span>
+        <span class="chip chip--b chip--osc" data-chip="0 1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="6.5" r="2.6"/><path d="M6.5 20v-3.2a5.5 5.5 0 0 1 11 0V20"/></svg>Asientos libres</span>
+        <span class="chip chip--a" data-chip="2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/></svg>Elige tu línea</span>
+        <span class="chip chip--b chip--osc" data-chip="2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M9 4 3.5 6.5v13.5L9 17.5l6 2.5 5.5-2.5V4L15 6.5 9 4Z"/><path d="M9 4v13.5M15 6.5V20"/></svg>Recorrido</span>
+        <span class="chip chip--a" data-chip="3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5M20 14v.01M14 20h.01M17.5 20H20v-2.5"/></svg>Paga con QR</span>
+        <ol class="ind" aria-hidden="true"><li></li><li></li><li></li></ol>
+      </div>
+      <div class="historia__pasos">
+        <article class="paso paso--intro" data-shot="visibilidad" data-theme="claro" data-screen="p-llega">
+          <div class="tarjeta">
+            <p class="num">La app</p>
+            <h2 id="historia-t" class="t2"><b>Revoluciona</b> <i>tu forma de viajar</i></h2>
+            <p>Descubre cómo ColectyRed te ayuda a ver vehículos en tiempo real, planificar rutas óptimas y pagar fácilmente con un simple escaneo de QR.</p>
+          </div>
+        </article>
+        <article class="paso" data-shot="visibilidad" data-theme="claro" data-screen="p-llega">
+          <div class="tarjeta">
+            <span class="disco"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="6.5" r="2.6"/><path d="M6.5 20v-3.2a5.5 5.5 0 0 1 11 0V20"/></svg></span>
+            <p class="num">01</p>
+            <h3 class="t3"><b>Visibilidad</b> <i>del servicio</i></h3>
+            <ul class="lista">
+              <li>Visualiza los vehículos de las líneas de colectivo en tiempo real</li>
+              <li>Consulta disponibilidad de vehículos, asientos, horarios, tarifas y rutas</li>
+            </ul>
+          </div>
+        </article>
+        <article class="paso" data-shot="planifica" data-theme="claro" data-screen="p-linea">
+          <div class="tarjeta">
+            <span class="disco"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/></svg></span>
+            <p class="num">02</p>
+            <h3 class="t3"><b>Planificador</b> <i>de viajes</i></h3>
+            <ul class="lista">
+              <li>Ingresa tu punto de partida y destino para obtener múltiples alternativas de viaje</li>
+              <li>Consulta el tiempo estimado y costo detallado por cada línea del recorrido</li>
+            </ul>
+          </div>
+        </article>
+        <article class="paso" data-shot="pago" data-theme="claro" data-screen="p-pago">
+          <div class="tarjeta">
+            <span class="disco"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5M20 14v.01M14 20h.01M17.5 20H20v-2.5"/></svg></span>
+            <p class="num">03</p>
+            <h3 class="t3"><b>Pago digital</b> <i>rápido</i></h3>
+            <ul class="lista">
+              <li>Escanea el código QR del vehículo y paga directamente desde la app</li>
+              <li>Usa tus tarjetas de crédito o débito almacenadas de forma segura</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Beneficios -->
+    <section class="benef" aria-labelledby="benef-t">
+      <header class="sec-cab">
+        <p class="num" data-r>Beneficios</p>
+        <h2 id="benef-t" class="t2" data-split><b>Descubre cómo ColectyRed</b> <i>mejora tu viaje</i></h2>
+        <p class="bajada" data-r>Conoce todos los beneficios de nuestra app: menos tiempo de espera, pagos seguros, planificación eficiente de rutas y más.</p>
+      </header>
+      <ol class="grilla">
+        <li data-r><span class="disco"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M9 4 3.5 6.5v13.5L9 17.5l6 2.5 5.5-2.5V4L15 6.5 9 4Z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><h3>Disponibilidad en tiempo real</h3><p>Con ColectyRed consulta fácilmente la ubicación en tiempo real de tu colectivo y obtén información actualizada de las líneas, como tarifas y horarios.</p></li>
+        <li data-r><span class="disco"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="6.5" r="2.6"/><path d="M6.5 20v-3.2a5.5 5.5 0 0 1 11 0V20"/></svg></span><h3>Visualiza asientos disponibles</h3><p>Puedes revisar en tiempo real cuántos asientos hay disponibles en cada colectivo en ruta, lo que te permitirá planificar mejor tu viaje.</p></li>
+        <li data-r><span class="disco"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5M20 14v.01M14 20h.01M17.5 20H20v-2.5"/></svg></span><h3>Pagos digitales seguros</h3><p>Paga tu viaje de manera segura desde la app mediante código QR. Disfruta de una experiencia con transacciones rápidas y seguras.</p></li>
+        <li data-r><span class="disco"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2"/></svg></span><h3>Menores tiempos de espera</h3><p>Las líneas de colectivo pueden verte mientras esperas en la ruta, para así enviarte un vehículo más rápido. ¡Disfruta de menos tiempo de espera!</p></li>
+        <li data-r><span class="disco"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/></svg></span><h3>Planifica tu trayecto</h3><p>Combina líneas de colectivo para optimizar tu recorrido. La app te sugiere las mejores opciones de rutas según tu destino.</p></li>
+        <li data-r><span class="disco"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 21s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.6 12 21 12 21Z"/></svg></span><h3>App gratuita y sin publicidad</h3><p>ColectyRed es una app completamente gratuita y sin publicidad, lo que te permite disfrutar de una experiencia de usuario limpia, sin interrupciones.</p></li>
+      </ol>
+    </section>
+
+    <!-- 5. Flota en 3D -->
+    <section class="flota" data-stage data-shot="estudio" aria-labelledby="flota-t">
+      <div class="flota__txt">
+        <p class="num" data-r>En el mapa</p>
+        <h2 id="flota-t" class="t2" data-split><b>Tu colectivo,</b> <i>tal como lo ves en la app</i></h2>
+        <p class="bajada" data-r>Así se ven los colectivos en el mapa de ColectyRed. Elige uno y gíralo.</p>
+        <div class="pestanas" role="tablist" aria-label="Tipo de colectivo" data-r>
+          <button role="tab" aria-selected="true" data-auto="urbano">Urbano</button>
+          <button role="tab" aria-selected="false" data-auto="rural">Rural</button>
+          <button role="tab" aria-selected="false" data-auto="electrico">Eléctrico</button>
+        </div>
+      </div>
+      <div class="flota__visor" data-studio data-nombre="Urbano" role="img" aria-label="Modelo 3D de un colectivo. Arrastra para girarlo.">
+        <p class="flota__pista">Arrastra para girar</p>
+      </div>
+    </section>
+
+    <!-- 6. Llamado -->
+    <section class="llamado" data-stage data-shot="cta" data-theme="carmesi">
+      <div class="llamado__txt">
+        <img src="/colectyred-preview/img/isotipo-blanco.svg" alt="" width="66" height="40" loading="lazy" data-r>
+        <h2 class="t1" data-split><b>Deja de adivinar</b> <i>cuándo pasa tu colectivo</i></h2>
+        <p class="bajada" data-r>Descarga la app, consulta horarios en tiempo real y planifica tu ruta antes de salir de casa.</p>
+        <div data-r><div class="stores">
+    <a class="store" href="https://apps.apple.com/co/app/colectyred-pasajero/id6755499645" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.7 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.8ZM14.4 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.2Z"/></svg><span><small>Descarga en</small>App Store</span></a>
+    <a class="store" href="https://play.google.com/store/apps/details?id=cl.colectyred.pasajeros" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 3.3c-.3.3-.4.7-.4 1.2v15c0 .5.2.9.4 1.2l8.3-8.7-8.3-8.7Zm9.3 9.7 2.3 2.4-9.6 5.4 7.3-7.8Zm0-2L6.6 3.2l9.6 5.4-2.3 2.4Zm3.5-1.7 2.8 1.6c.8.5.8 1.7 0 2.2l-2.8 1.6-2.5-2.7 2.5-2.7Z"/></svg><span><small>Descarga en</small>Google Play</span></a>
+  </div></div>
+      </div>
+    </section>
+
+    <!-- 7. Opiniones -->
+    <section class="opin" id="opiniones" aria-labelledby="opin-t">
+      <header class="sec-cab">
+        <p class="num" data-r>Opiniones</p>
+        <h2 id="opin-t" class="t2" data-split><b>Lo que nuestros usuarios dicen</b> <i>sobre ColectyRed</i></h2>
+        <p class="bajada" data-r>Conoce las experiencias reales de los pasajeros que ya disfrutan de viajes más rápidos y cómodos gracias a ColectyRed.</p>
+      </header>
+      <div class="opin__l" data-opiniones hidden></div>
+      <form class="opin__f" data-form="opinion" novalidate data-r>
+        <h3 class="t3"><b>¿Ya usas ColectyRed?</b> <i>Cuéntanos tu experiencia</i></h3>
+        <div class="campos">
+          <label>Nombre<input name="name" required autocomplete="name"></label>
+          <label>Título<input name="title" required></label>
+          <label class="ancho">Comentario<textarea name="body" required rows="3"></textarea></label>
+          <fieldset class="estrellas ancho">
+            <legend>Calificación</legend>
+            <label><input type="radio" name="rating" value="1"><span>1</span></label>
+            <label><input type="radio" name="rating" value="2"><span>2</span></label>
+            <label><input type="radio" name="rating" value="3"><span>3</span></label>
+            <label><input type="radio" name="rating" value="4"><span>4</span></label>
+            <label><input type="radio" name="rating" value="5" checked><span>5</span></label>
+          </fieldset>
+        </div>
+        <div class="dlg__pie"><button class="btn" type="submit">Enviar comentario</button><p class="estado" role="status" aria-live="polite"></p></div>
+      </form>
+    </section>
+
+    <!-- 8. Preguntas -->
+    <section class="faq" aria-labelledby="faq-t">
+      <header class="sec-cab">
+        <p class="num" data-r>Ayuda</p>
+        <h2 id="faq-t" class="t2" data-split><b>Preguntas</b> <i>frecuentes</i></h2>
+      </header>
+      <div class="faq__l">
+        <details><summary>¿Es gratuita la aplicación para los pasajeros?</summary><p>Sí, la app es completamente gratuita y no tiene publicidad.</p></details>
+        <details><summary>¿La app funciona sin conexión a internet?</summary><p>No, necesitas estar conectado para ver la información en tiempo real.</p></details>
+        <details><summary>¿Puedo pagar el pasaje desde la app?</summary><p>Sí, puedes agregar tu tarjeta de crédito o débito de forma segura en la app y realizar el pago escaneando el código QR del vehículo al abordar.</p></details>
+        <details><summary>¿Se reserva el asiento en la app?</summary><p>No se reserva, pero la línea puede verte esperando y ajustar la disponibilidad para que consigas un asiento lo antes posible.</p></details>
+        <details><summary>¿Necesito registrarme para usar la app?</summary><p>Sí, es necesario crear una cuenta para acceder a todas las funciones.</p></details>
+        <details><summary>¿Cómo puedo ver la disponibilidad de asientos?</summary><p>Al seleccionar una línea, podrás ver los vehículos en ruta y cada uno mostrará los asientos disponibles en color blanco, lo que te permite saber cuántos lugares quedan antes de abordar.</p></details>
+        <details><summary>¿Puedo combinar diferentes líneas de colectivo en un solo viaje?</summary><p>Sí, la app te sugiere rutas que combinan varias líneas para llegar a tu destino.</p></details>
+        <details><summary>¿Cómo recibo notificaciones sobre mis viajes?</summary><p>El sistema te enviará notificaciones sobre nuevas líneas, promociones, horarios y tarifas.</p></details>
+        <details><summary>¿La app funciona en todas las regiones?</summary><p>Actualmente, ColectyRed está disponible en varias regiones de Chile y seguimos expandiéndonos.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="pie__in">
+      <div class="pie__marca">
+        <img src="/colectyred-preview/img/logo-blanco.svg" alt="ColectyRed" width="232" height="32" loading="lazy">
+        <p>La evolución del transporte colectivo.</p>
+      </div>
+      <nav class="pie__nav" aria-label="Pie de página">
+        <a href="/colectyred-preview/">Pasajeros</a>
+        <a href="/colectyred-preview/conductores/">Conductores y líneas</a>
+        <button type="button" data-abrir-contacto>Conversemos</button>
+      </nav>
+      <div class="pie__app">
+        <p>Descarga gratis la App de Pasajeros</p>
+        <div class="stores">
+    <a class="store" href="https://apps.apple.com/co/app/colectyred-pasajero/id6755499645" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.7 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.8ZM14.4 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.2Z"/></svg><span><small>Descarga en</small>App Store</span></a>
+    <a class="store" href="https://play.google.com/store/apps/details?id=cl.colectyred.pasajeros" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 3.3c-.3.3-.4.7-.4 1.2v15c0 .5.2.9.4 1.2l8.3-8.7-8.3-8.7Zm9.3 9.7 2.3 2.4-9.6 5.4 7.3-7.8Zm0-2L6.6 3.2l9.6 5.4-2.3 2.4Zm3.5-1.7 2.8 1.6c.8.5.8 1.7 0 2.2l-2.8 1.6-2.5-2.7 2.5-2.7Z"/></svg><span><small>Descarga en</small>Google Play</span></a>
+  </div>
+      </div>
+    </div>
+    <div class="pie__base">
+      <p>© 2026 ColectyRed SpA</p>
+      <ul class="pie__rrss">
+        <li><a href="https://www.youtube.com/@ColectyRed" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.facebook.com/ColectyRed" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.linkedin.com/company/colectyred/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/colectyred/" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </div>
+  </footer>
+  <dialog class="dlg" id="contacto" aria-labelledby="contacto-t">
+    <form class="dlg__f" method="dialog" data-form="contacto" novalidate>
+      <button class="dlg__x" type="button" data-cerrar aria-label="Cerrar">×</button>
+      <p class="num">Conversemos</p>
+      <h2 id="contacto-t" class="t2"><b>¿Cómo podemos</b> <i>ayudarte?</i></h2>
+      <div class="campos">
+        <label>Nombres<input name="nombre" required autocomplete="given-name" placeholder="Ingrese nombres"></label>
+        <label>Apellidos<input name="apellido" required autocomplete="family-name" placeholder="Ingrese apellido"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email" placeholder="email@email.com"></label>
+        <label>Número de teléfono<input name="telefono" type="tel" required maxlength="12" autocomplete="tel" placeholder="Ingresar teléfono"></label>
+        <label class="ancho">Mensaje<textarea name="mensaje" required rows="4" placeholder="Escribe tu mensaje aquí..."></textarea></label>
+      </div>
+      <div class="dlg__pie"><button class="btn" type="submit">Enviar mensaje</button><p class="estado" role="status" aria-live="polite"></p></div>
+    </form>
+  </dialog>
+</body>
+</html>
